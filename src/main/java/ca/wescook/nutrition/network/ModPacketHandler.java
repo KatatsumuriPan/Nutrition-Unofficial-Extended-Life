@@ -8,7 +8,7 @@ import ca.wescook.nutrition.Tags;
 
 public class ModPacketHandler {
 
-    public static final SimpleNetworkWrapper NETWORK_CHANNEL = NetworkRegistry.INSTANCE.newSimpleChannel(Tags.MODID);
+    public static final SimpleNetworkWrapper NETWORK_CHANNEL = NetworkRegistry.INSTANCE.newSimpleChannel(Tags.MOD_ID);
 
     // Message IDs
     private static int MESSAGE_NUTRITION_REQUEST = 0;

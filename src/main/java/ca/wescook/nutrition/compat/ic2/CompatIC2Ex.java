@@ -1,10 +1,11 @@
 package ca.wescook.nutrition.compat.ic2;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.Loader;
 
-import org.jetbrains.annotations.Nullable;
 
 import ca.wescook.nutrition.api.INutritionFood;
 import ca.wescook.nutrition.api.INutritionFoodAdapter;

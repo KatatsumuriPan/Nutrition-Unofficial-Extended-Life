@@ -43,10 +43,10 @@ public class EventTooltip {
         for (Nutrient nutrient : nutrients) // Loop through nutrients from food
         {
             if (nutrient.visible)
-                stringJoiner.add(I18n.format("nutrient." + Tags.MODID + ":" + nutrient.name));
+                stringJoiner.add(I18n.format("nutrient." + Tags.MOD_ID + ":" + nutrient.name));
         }
         String nutrientString = stringJoiner.toString();
-        return I18n.format("tooltip." + Tags.MODID + ":nutrients") + " " + TextFormatting.DARK_GREEN + nutrientString +
+        return I18n.format("tooltip." + Tags.MOD_ID + ":nutrients") + " " + TextFormatting.DARK_GREEN + nutrientString +
                 TextFormatting.DARK_AQUA + " (" + String.format("%.1f", nutritionValue) + "%)";
     }
 }
