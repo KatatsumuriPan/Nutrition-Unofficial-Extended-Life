@@ -2,6 +2,9 @@
 
 ## Nutrition Unofficial Extended Life
 
+### [1.12.2-forge-4.17.0](https://github.com/KatatsumuriPan/Nutrition-Unofficial-Extended-Life/releases/tag/1.12.2-forge-1.16.0) - 2026-12-15
+- Fix the backward compatibility issue. (Use NutritionUtil instead of INutrientManager.)
+
 [v4.16.0](https://github.com/KatatsumuriPan/Nutrition-Unofficial-Extended-Life/releases/tag/v4.16.0) - 2025-01-17
 - Fix crashing bug with IC2 Classic.
 - Add new config option(food_hint.json): nutrient_application_phase
