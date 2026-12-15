@@ -1,0 +1,49 @@
+# Publishes built jars to distribution platforms
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      mod_platform:
+        description: 'Mod platforms'
+        type: choice
+        default: 'CurseForge and Modrinth and Github'
+        options:
+          - 'CurseForge and Modrinth and Github'
+          - 'CurseForge'
+          - 'Modrinth'
+          - 'Github'
+          - 'CurseForge and Modrinth'
+          - 'CurseForge and Github'
+          - 'Modrinth and Github'
+      commitish:
+        description: 'Commit or ref (empty = selected branch HEAD)'
+        type: string
+        default: ''
+      dry-run:
+        description: 'Dry run (no publishing)'
+        type: boolean
+        default: true
+      allow-existing-tag:
+        description: 'Allow existing tag (same commit only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  call_publish_base:
+    uses: KatatsumuriPan/KpansGitHubActions/.github/workflows/publish_base.yml@main
+    with:
+      mod_platform: ${{ inputs.mod_platform }}
+      commitish: ${{ inputs.commitish }}
+      java-versions: '25'
+      distribution: zulu
+      runtime-java: '8'
+      dry-run: ${{ inputs.dry-run }}
+      allow-existing-tag: ${{ inputs.allow-existing-tag }}
+    secrets:
+      PAT_GITHUB: ${{ secrets.PAT_GITHUB }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_API_KEY }}
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_API_KEY }}

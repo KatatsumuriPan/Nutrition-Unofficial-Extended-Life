@@ -73,7 +73,7 @@ public class DataImporter {
     private static List<JsonNutrient> loadJsonNutrients() {
         List<String> nutrientFiles = Lists.newArrayList("dairy.json", "example.json", "fruit.json", "grain.json",
                 "protein.json", "vegetable.json");
-        File nutrientDirectory = new File(Config.configDirectory, Tags.MODID + "/nutrients");
+        File nutrientDirectory = new File(Config.configDirectory, Tags.MOD_ID + "/nutrients");
         createConfigurationDirectory("assets/nutrition/configs/nutrients", nutrientDirectory, nutrientFiles);
         return readConfigurationDirectory(JsonNutrient.class, nutrientDirectory);
     }
@@ -82,14 +82,14 @@ public class DataImporter {
     private static List<JsonEffect> loadJsonEffects() {
         List<String> effectsFiles = Lists.newArrayList("example.json", "mining_fatigue.json", "resistance.json",
                 "strength.json", "toughness.json", "weakness.json");
-        File effectsDirectory = new File(Config.configDirectory, Tags.MODID + "/effects");
+        File effectsDirectory = new File(Config.configDirectory, Tags.MOD_ID + "/effects");
         createConfigurationDirectory("assets/nutrition/configs/effects", effectsDirectory, effectsFiles);
         return readConfigurationDirectory(JsonEffect.class, effectsDirectory);
     }
 
     // Creates and parses foodHint json files into objects, returned as list
     private static Optional<JsonFoodHint> loadJsonFoodHints() {
-        File foodHintFile = new File(Config.configDirectory, Tags.MODID + "/food_hint.json");
+        File foodHintFile = new File(Config.configDirectory, Tags.MOD_ID + "/food_hint.json");
         createConfigurationFile("assets/nutrition/configs", foodHintFile);
         return readConfigurationFile(JsonFoodHint.class, foodHintFile);
     }

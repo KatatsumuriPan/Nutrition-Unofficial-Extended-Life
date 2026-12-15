@@ -1,9 +1,7 @@
 package ca.wescook.nutrition.capabilities;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 
 import com.google.common.primitives.Floats;
 
@@ -38,39 +36,15 @@ public class SimpleImpl implements INutrientManager {
     }
 
     @Override
-    public void set(Map<Nutrient, Float> nutrientData) {
-        for (Map.Entry<Nutrient, Float> entry : nutrientData.entrySet()) {
-            nutrition.put(entry.getKey(), entry.getValue());
-        }
-    }
-
-    @Override
     public void add(Nutrient nutrient, float amount) {
         float currentAmount = nutrition.get(nutrient);
         nutrition.put(nutrient, Floats.constrainToRange(currentAmount + amount, 0, 100));
     }
 
     @Override
-    public void add(Map<Nutrient, Float> nutritionAmounts) {
-        for (Entry<Nutrient, Float> entry : nutritionAmounts.entrySet()) {
-            Nutrient nutrient = entry.getKey();
-            Float amount = entry.getValue();
-            nutrition.put(nutrient, Floats.constrainToRange(nutrition.get(nutrient) + amount, 0, 100));
-
-        }
-    }
-
-    @Override
     public void subtract(Nutrient nutrient, float amount) {
         float currentAmount = nutrition.get(nutrient);
         nutrition.put(nutrient, Floats.constrainToRange(currentAmount - amount, 0, 100));
-    }
-
-    @Override
-    public void subtract(List<Nutrient> nutrientData, float amount) {
-        for (Nutrient nutrient : nutrientData) {
-            nutrition.put(nutrient, Floats.constrainToRange(nutrition.get(nutrient) - amount, 0, 100));
-        }
     }
 
     @Override

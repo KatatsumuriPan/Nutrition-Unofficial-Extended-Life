@@ -28,7 +28,7 @@ public class EventPlayerJoinWorld {
 
         // Start tracking nutrition
         if (!entity.getEntityWorld().isRemote) // Server
-            event.addCapability(new ResourceLocation(Tags.MODID, "nutrition"), new CapabilityManager.Provider()); // Attach
+            event.addCapability(new ResourceLocation(Tags.MOD_ID, "nutrition"), new CapabilityManager.Provider()); // Attach
                                                                                                                   // capability
                                                                                                                   // to
                                                                                                                   // player

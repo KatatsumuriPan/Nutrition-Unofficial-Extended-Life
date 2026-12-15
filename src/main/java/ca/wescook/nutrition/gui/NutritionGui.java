@@ -100,7 +100,7 @@ public class NutritionGui extends GuiScreenDynamic {
         // Calculate label offset for long nutrition names
         for (Nutrient nutrient : NutrientList.getVisible()) {
             int nutrientWidth = fontRenderer
-                    .getStringWidth(I18n.format("nutrient." + Tags.MODID + ":" + nutrient.name)); // Get width of
+                    .getStringWidth(I18n.format("nutrient." + Tags.MOD_ID + ":" + nutrient.name)); // Get width of
                                                                                                   // localized string
             nutrientWidth = (nutrientWidth / 4) * 4; // Round to nearest multiple of 4
             if (nutrientWidth > labelCharacterPadding)
@@ -118,7 +118,7 @@ public class NutritionGui extends GuiScreenDynamic {
                 bottom - CLOSE_BUTTON_HEIGHT - CLOSE_BUTTON_OFFSET,
                 CLOSE_BUTTON_WIDTH,
                 CLOSE_BUTTON_HEIGHT,
-                I18n.format("gui." + Tags.MODID + ":close")));
+                I18n.format("gui." + Tags.MOD_ID + ":close")));
 
         // Draw labels
         redrawLabels();
@@ -130,7 +130,7 @@ public class NutritionGui extends GuiScreenDynamic {
         labelList.clear();
 
         // Draw title
-        String nutritionTitle = I18n.format("gui." + Tags.MODID + ":nutrition_title");
+        String nutritionTitle = I18n.format("gui." + Tags.MOD_ID + ":nutrition_title");
         labelList.add(
                 label = new GuiLabel(fontRenderer, 0, (width / 2) - (fontRenderer.getStringWidth(nutritionTitle) / 2),
                         top + TITLE_VERTICAL_OFFSET, 0, 0, 0xffffffff));
@@ -142,7 +142,7 @@ public class NutritionGui extends GuiScreenDynamic {
             // Create labels for each nutrient type name
             labelList.add(label = new GuiLabel(fontRenderer, 0, left + LABEL_NAME_HORIZONTAL_OFFSET,
                     top + LABEL_VERTICAL_OFFSET + (i * NUTRITION_DISTANCE), 0, 0, 0xffffffff));
-            label.addLine(I18n.format("nutrient." + Tags.MODID + ":" + nutrient.name)); // Add name from localization
+            label.addLine(I18n.format("nutrient." + Tags.MOD_ID + ":" + nutrient.name)); // Add name from localization
                                                                                         // file
 
             // Create percent value labels for each nutrient value
@@ -154,7 +154,7 @@ public class NutritionGui extends GuiScreenDynamic {
                                                                                                         // data exists
                 label.addLine(Math.round(ClientProxy.localNutrition.get(nutrient)) + "%%");
             else
-                label.addLine(I18n.format("gui." + Tags.MODID + ":updating"));
+                label.addLine(I18n.format("gui." + Tags.MOD_ID + ":updating"));
             i++;
         }
     }

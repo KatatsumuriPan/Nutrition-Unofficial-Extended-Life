@@ -21,7 +21,7 @@ import ca.wescook.nutrition.utility.Config;
 public class EventNutritionButton {
 
     private int NUTRITION_ID = 800;
-    private ResourceLocation NUTRITION_ICON = new ResourceLocation(Tags.MODID, "textures/gui/gui.png");
+    private ResourceLocation NUTRITION_ICON = new ResourceLocation(Tags.MOD_ID, "textures/gui/gui.png");
     private GuiButtonImage buttonNutrition;
 
     @SubscribeEvent

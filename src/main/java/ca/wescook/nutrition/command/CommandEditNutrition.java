@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import net.minecraft.client.resources.I18n;
 import net.minecraft.command.CommandBase;
@@ -22,8 +24,6 @@ import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
@@ -116,7 +116,7 @@ public class CommandEditNutrition extends CommandBase {
         }
     }
 
-    @NotNull
+    @Nonnull
     private static Nutrient getNutrient(String[] args) throws CommandException {
         if (args[1].isEmpty()) {
             switch (args[0]) {
@@ -150,10 +150,10 @@ public class CommandEditNutrition extends CommandBase {
         for (Nutrient nutrient : nutrients) // Loop through nutrients from food
         {
             if (nutrient.visible)
-                stringJoiner.add(I18n.format("nutrient." + Tags.MODID + ":" + nutrient.name));
+                stringJoiner.add(I18n.format("nutrient." + Tags.MOD_ID + ":" + nutrient.name));
         }
         String nutrientString = stringJoiner.toString();
-        return I18n.format("tooltip." + Tags.MODID + ":nutrients") + " " + TextFormatting.DARK_GREEN + nutrientString +
+        return I18n.format("tooltip." + Tags.MOD_ID + ":nutrients") + " " + TextFormatting.DARK_GREEN + nutrientString +
                 TextFormatting.DARK_AQUA + " (" + String.format("%.1f", nutritionValue) + "%)";
     }
 }

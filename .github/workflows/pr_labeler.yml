@@ -1,0 +1,16 @@
+# Add labels when PR opened.
+name: PR_Labeler
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  label:
+    uses: KatatsumuriPan/KpansGitHubActions/.github/workflows/pr_labeler_base.yml@main
+    with:
+      pr_number: ${{ format('{0}', github.event.pull_request.number) }}
+      branch_name: ${{ github.base_ref }}

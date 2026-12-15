@@ -27,9 +27,9 @@ import ca.wescook.nutrition.utility.Config;
 import ca.wescook.nutrition.utility.DataImporter;
 
 @Mod(
-     modid = Tags.MODID,
+     modid = Tags.MOD_ID,
      version = Tags.VERSION,
-     name = Tags.MODNAME,
+     name = Tags.MOD_NAME,
      acceptedMinecraftVersions = "[1.12.2]")
 
 public class Nutrition {

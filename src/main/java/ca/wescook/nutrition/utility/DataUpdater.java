@@ -30,7 +30,7 @@ public class DataUpdater {
             .enableComplexMapKeySerialization().setPrettyPrinting().create();
 
     public static void add(Nutrient nutrient, ScaledItemStack scaledItemStack) {
-        File nutrientFile = new File(new File(Config.configDirectory, Tags.MODID + "/nutrients"),
+        File nutrientFile = new File(new File(Config.configDirectory, Tags.MOD_ID + "/nutrients"),
                 nutrient.name + ".json");
         try {
             JsonReader jsonReader = new JsonReader(new FileReader(nutrientFile)); // Read in JSON
@@ -52,7 +52,7 @@ public class DataUpdater {
     }
 
     public static void edit(Nutrient nutrient, ScaledItemStack scaledItemStack) {
-        File nutrientFile = new File(new File(Config.configDirectory, Tags.MODID + "/nutrients"),
+        File nutrientFile = new File(new File(Config.configDirectory, Tags.MOD_ID + "/nutrients"),
                 nutrient.name + ".json");
         try {
             JsonReader jsonReader = new JsonReader(new FileReader(nutrientFile)); // Read in JSON
@@ -75,7 +75,7 @@ public class DataUpdater {
     }
 
     public static void remove(Nutrient nutrient, ScaledItemStack scaledItemStack) {
-        File nutrientFile = new File(new File(Config.configDirectory, Tags.MODID + "/nutrients"),
+        File nutrientFile = new File(new File(Config.configDirectory, Tags.MOD_ID + "/nutrients"),
                 nutrient.name + ".json");
         try {
             JsonReader jsonReader = new JsonReader(new FileReader(nutrientFile)); // Read in JSON
